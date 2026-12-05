@@ -1,0 +1,497 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Jinit Patel — Data Analyst | Python · SQL · Machine Learning &amp; Generative AI</title>
+<meta name="description" content="Portfolio of Jinit Patel, a Mumbai-based Data Analyst skilled in Python, SQL, Power BI, Tableau and Machine Learning. B.Sc. Data Science, University of Mumbai (CGPA 8.85). Available immediately." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#070b14; --bg2:#0b1120; --card:#0e1628; --card2:#111c33;
+    --line:rgba(148,163,184,.16); --text:#e8eef8; --muted:#9fb0c9;
+    --accent:#3b82f6; --accent2:#22d3ee; --accent3:#818cf8;
+    --grad:linear-gradient(92deg,#60a5fa 0%,#22d3ee 55%,#818cf8 100%);
+    --radius:18px; --max:1120px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--text);font-family:'Inter',system-ui,sans-serif;line-height:1.65;overflow-x:hidden}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 22px}
+  section{padding:92px 0}
+  h1,h2,h3{font-family:'Sora',sans-serif;line-height:1.15}
+  .kicker{font-size:.8rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--accent2)}
+  .sec-head{margin-bottom:42px}
+  .sec-head h2{font-size:clamp(1.7rem,3.4vw,2.4rem);margin-top:10px}
+  .sec-head p{color:var(--muted);max-width:640px;margin-top:10px}
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.in{opacity:1;transform:none}
+
+  /* ---------- background glow ---------- */
+  .glow{position:fixed;inset:0;z-index:-1;background:
+    radial-gradient(720px 420px at 12% -6%,rgba(59,130,246,.20),transparent 60%),
+    radial-gradient(640px 420px at 88% 4%,rgba(34,211,238,.12),transparent 60%),
+    radial-gradient(900px 600px at 50% 115%,rgba(129,140,248,.10),transparent 60%),
+    var(--bg)}
+
+  /* ---------- nav ---------- */
+  header{position:fixed;top:0;left:0;right:0;z-index:50;backdrop-filter:blur(14px);background:rgba(7,11,20,.72);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .logo{font-family:'Sora',sans-serif;font-weight:800;font-size:1.15rem}
+  .logo span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .nav-links{display:flex;gap:30px;font-size:.93rem;color:var(--muted)}
+  .nav-links a{position:relative;padding:4px 0}
+  .nav-links a:hover{color:var(--text)}
+  .nav-cta{border:1px solid rgba(96,165,250,.5);color:#bfdbfe;padding:8px 16px;border-radius:999px;font-size:.88rem;font-weight:600;transition:.25s}
+  .nav-cta:hover{background:rgba(59,130,246,.15)}
+  @media(max-width:760px){.nav-links{display:none}}
+
+  /* ---------- hero ---------- */
+  .hero{padding:168px 0 96px;text-align:left}
+  .badge{display:inline-flex;align-items:center;gap:9px;border:1px solid rgba(34,211,238,.35);background:rgba(34,211,238,.07);color:#a5f3fc;padding:7px 15px;border-radius:999px;font-size:.84rem;font-weight:600}
+  .badge i{width:8px;height:8px;border-radius:50%;background:#34d399;display:inline-block;box-shadow:0 0 0 0 rgba(52,211,153,.6);animation:pulse 2s infinite}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(52,211,153,.55)}70%{box-shadow:0 0 0 9px rgba(52,211,153,0)}100%{box-shadow:0 0 0 0 rgba(52,211,153,0)}}
+  .hero h1{font-size:clamp(2.6rem,6.4vw,4.4rem);font-weight:800;margin:26px 0 6px;letter-spacing:-.01em}
+  .hero h1 .grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .role-line{font-family:'Sora',sans-serif;font-size:clamp(1.25rem,3vw,1.8rem);color:#cbd5e1;font-weight:600;min-height:1.5em}
+  .role-line .typed{color:var(--accent2)}
+  .caret{display:inline-block;width:3px;height:1em;background:var(--accent2);margin-left:3px;vertical-align:-.12em;animation:blink 1s steps(1) infinite}
+  @keyframes blink{50%{opacity:0}}
+  .hero p.lead{color:var(--muted);max-width:660px;font-size:1.08rem;margin:20px 0 34px}
+  .hero p.lead strong{color:#dbeafe;font-weight:600}
+  .cta-row{display:flex;flex-wrap:wrap;gap:14px}
+  .btn{display:inline-flex;align-items:center;gap:9px;padding:13px 24px;border-radius:12px;font-weight:600;font-size:.97rem;transition:.25s;border:1px solid transparent}
+  .btn-primary{background:linear-gradient(92deg,#2563eb,#0891b2);color:#fff;box-shadow:0 10px 30px -10px rgba(37,99,235,.65)}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 16px 34px -10px rgba(37,99,235,.7)}
+  .btn-ghost{border-color:var(--line);color:var(--text);background:rgba(148,163,184,.05)}
+  .btn-ghost:hover{border-color:rgba(96,165,250,.55);transform:translateY(-2px)}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:64px}
+  .stat{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:var(--radius);padding:22px 20px}
+  .stat b{font-family:'Sora',sans-serif;font-size:1.65rem;display:block;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .stat span{color:var(--muted);font-size:.88rem}
+  @media(max-width:820px){.stats{grid-template-columns:repeat(2,1fr)}}
+
+  /* ---------- about ---------- */
+  .about-grid{display:grid;grid-template-columns:1.25fr .85fr;gap:26px}
+  @media(max-width:860px){.about-grid{grid-template-columns:1fr}}
+  .panel{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:var(--radius);padding:30px}
+  .panel p{color:var(--muted);margin-bottom:14px}
+  .panel p strong{color:#dbeafe}
+  .facts{list-style:none}
+  .facts li{display:flex;justify-content:space-between;gap:14px;padding:11px 0;border-bottom:1px dashed var(--line);font-size:.95rem}
+  .facts li:last-child{border-bottom:none}
+  .facts li span{color:var(--muted)}
+  .facts li b{font-weight:600;text-align:right}
+
+  /* ---------- skills ---------- */
+  .skills-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+  @media(max-width:760px){.skills-grid{grid-template-columns:1fr}}
+  .skill-card{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:var(--radius);padding:26px}
+  .skill-card h3{font-size:1.05rem;margin-bottom:16px;display:flex;align-items:center;gap:10px}
+  .skill-card h3 .dot{width:10px;height:10px;border-radius:3px;background:var(--grad)}
+  .chips{display:flex;flex-wrap:wrap;gap:9px}
+  .chip{border:1px solid var(--line);background:rgba(148,163,184,.06);padding:7px 14px;border-radius:999px;font-size:.88rem;color:#dbeafe;transition:.2s}
+  .chip:hover{border-color:rgba(34,211,238,.5);transform:translateY(-1px)}
+
+  /* ---------- featured ---------- */
+  .featured{border:1px solid rgba(96,165,250,.35);border-radius:24px;overflow:hidden;background:linear-gradient(140deg,rgba(37,99,235,.14),rgba(8,145,178,.06) 45%,var(--card));padding:38px}
+  .featured .tag{display:inline-block;font-size:.76rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#bfdbfe;border:1px solid rgba(96,165,250,.45);padding:6px 13px;border-radius:999px;margin-bottom:18px}
+  .featured h3{font-size:clamp(1.5rem,3vw,2.1rem);margin-bottom:12px}
+  .featured p{color:var(--muted);max-width:760px}
+  .kpi-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:28px 0}
+  @media(max-width:820px){.kpi-strip{grid-template-columns:repeat(2,1fr)}}
+  .kpi{background:rgba(7,11,20,.55);border:1px solid var(--line);border-radius:14px;padding:16px}
+  .kpi b{font-family:'Sora',sans-serif;font-size:1.3rem;display:block}
+  .kpi span{color:var(--muted);font-size:.82rem}
+
+  /* ---------- projects ---------- */
+  .proj-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  @media(max-width:1020px){.proj-grid{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:640px){.proj-grid{grid-template-columns:1fr}}
+  .proj{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:var(--radius);padding:26px;display:flex;flex-direction:column;transition:.25s}
+  .proj:hover{transform:translateY(-5px);border-color:rgba(96,165,250,.45);box-shadow:0 22px 40px -22px rgba(2,6,23,.9)}
+  .proj .icon{font-size:1.7rem;margin-bottom:14px}
+  .proj h3{font-size:1.12rem;margin-bottom:9px}
+  .proj p{color:var(--muted);font-size:.94rem;flex:1}
+  .proj .tags{display:flex;flex-wrap:wrap;gap:7px;margin:16px 0 18px}
+  .proj .tags span{font-size:.74rem;font-weight:600;color:#93c5fd;border:1px solid rgba(96,165,250,.3);padding:4px 10px;border-radius:999px}
+  .proj .links{display:flex;gap:16px;font-size:.9rem;font-weight:600}
+  .proj .links a{color:var(--accent2)}
+  .proj .links a:hover{text-decoration:underline}
+  .proj .links .nolink{color:var(--muted);font-weight:500}
+
+  /* ---------- timeline ---------- */
+  .timeline{border-left:2px solid rgba(96,165,250,.3);margin-left:8px;padding-left:30px;display:grid;gap:38px}
+  .t-item{position:relative}
+  .t-item::before{content:"";position:absolute;left:-39px;top:6px;width:16px;height:16px;border-radius:50%;background:var(--bg);border:3px solid var(--accent)}
+  .t-item .when{font-size:.83rem;font-weight:700;letter-spacing:.08em;color:var(--accent2);text-transform:uppercase}
+  .t-item h3{font-size:1.18rem;margin:6px 0 4px}
+  .t-item .org{color:#bfdbfe;font-weight:600;font-size:.97rem}
+  .t-item p{color:var(--muted);max-width:720px;margin-top:8px;font-size:.96rem}
+
+  /* ---------- certs ---------- */
+  .cert-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  @media(max-width:860px){.cert-grid{grid-template-columns:1fr}}
+  .cert{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:var(--radius);padding:26px;text-align:left}
+  .cert .icon{font-size:1.6rem;margin-bottom:12px}
+  .cert h3{font-size:1.05rem}
+  .cert p{color:var(--muted);font-size:.92rem;margin-top:5px}
+
+  /* ---------- contact ---------- */
+  .contact-box{border:1px solid rgba(34,211,238,.3);border-radius:24px;padding:48px 34px;text-align:center;background:linear-gradient(140deg,rgba(8,145,178,.12),var(--card))}
+  .contact-box h2{font-size:clamp(1.7rem,3.4vw,2.3rem);margin-bottom:12px}
+  .contact-box p{color:var(--muted);max-width:560px;margin:0 auto 30px}
+  footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-size:.9rem}
+  .foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+</style>
+</head>
+<body>
+<div class="glow"></div>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#top">Jinit<span>.</span>Patel</a>
+    <nav class="nav-links">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#journey">Journey</a>
+      <a href="#certifications">Certifications</a>
+    </nav>
+    <a class="nav-cta" href="#contact">Hire me</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ================= HERO ================= -->
+  <div class="wrap hero">
+    <span class="badge"><i></i> Available immediately · Mumbai, India</span>
+    <h1>Jinit Patel<br /><span class="grad">I turn raw data into decisions.</span></h1>
+    <div class="role-line">Data Analyst · <span class="typed" id="typed"></span><span class="caret"></span></div>
+    <p class="lead">
+      B.Sc. Data Science graduate (University of Mumbai, <strong>CGPA 8.85</strong>) who builds
+      dashboards and analyses that hold up to scrutiny — real statistics, honest caveats, and
+      numbers a business can act on. My flagship project, <strong>AI Auto-Analyst</strong>, is
+      live and linked below.
+    </p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="https://01a23cbf-fd2d-6c93-0e3c-1f20eacd1394.share.connect.posit.cloud" target="_blank" rel="noopener">▶ View my live project</a>
+      <a class="btn btn-ghost" href="https://github.com/porcupine1829" target="_blank" rel="noopener">GitHub — porcupine1829</a>
+      <a class="btn btn-ghost" href="mailto:jinitpatel@zohomail.in">Email me</a>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>8.85</b><span>CGPA — B.Sc. Data Science</span></div>
+      <div class="stat"><b>13+</b><span>Public projects on GitHub</span></div>
+      <div class="stat"><b>3</b><span>Certifications (Microsoft, IBM, Power BI)</span></div>
+      <div class="stat"><b>2025</b><span>Graduated, University of Mumbai</span></div>
+    </div>
+  </div>
+
+  <!-- ================= ABOUT ================= -->
+  <section id="about">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="kicker">About</div>
+        <h2>Analyst first, tool-user second</h2>
+      </div>
+      <div class="about-grid">
+        <div class="panel reveal">
+          <p>
+            I'm a Mumbai-based data analyst working in <strong>Python, SQL, Power BI and Tableau</strong>,
+            with a machine-learning and generative-AI toolkit on top. My internship at
+            <strong>CXO Junction (CyberFrat)</strong> put me on real operations and sales data —
+            cleaning it, managing the databases behind it, and answering questions with it.
+          </p>
+          <p>
+            What sets my work apart is rigour: effect sizes and confidence intervals alongside
+            p-values, multiple-testing corrections before I call anything "significant", and
+            synthetic data always labelled as synthetic. If a claim doesn't survive the
+            statistics, I say so — including in my own portfolio projects.
+          </p>
+          <p>
+            I'm now looking for a full-time <strong>Data Analyst / Data Science</strong> role where
+            that combination — business dashboards plus honest inference — is the job.
+          </p>
+        </div>
+        <div class="panel reveal">
+          <ul class="facts">
+            <li><span>Location</span><b>Mumbai, Maharashtra</b></li>
+            <li><span>Degree</span><b>B.Sc. Data Science, 2025</b></li>
+            <li><span>University</span><b>University of Mumbai</b></li>
+            <li><span>Experience</span><b>Data Management Intern, CXO Junction</b></li>
+            <li><span>Core stack</span><b>Python · SQL · Power BI · Tableau</b></li>
+            <li><span>Availability</span><b>Immediate</b></li>
+            <li><span>Email</span><b><a href="mailto:jinitpatel@zohomail.in" style="color:var(--accent2)">jinitpatel@zohomail.in</a></b></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SKILLS ================= -->
+  <section id="skills" style="padding-top:20px">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="kicker">Skills</div>
+        <h2>The toolkit</h2>
+        <p>Grouped the way recruiters scan: languages first, then analysis, visualisation, and the data platforms underneath.</p>
+      </div>
+      <div class="skills-grid">
+        <div class="skill-card reveal">
+          <h3><span class="dot"></span>Languages &amp; Querying</h3>
+          <div class="chips">
+            <span class="chip">Python</span><span class="chip">SQL</span><span class="chip">R</span>
+            <span class="chip">Window functions</span><span class="chip">Joins &amp; CTEs</span>
+          </div>
+        </div>
+        <div class="skill-card reveal">
+          <h3><span class="dot"></span>Analysis &amp; Machine Learning</h3>
+          <div class="chips">
+            <span class="chip">Pandas</span><span class="chip">NumPy</span><span class="chip">scikit-learn</span>
+            <span class="chip">PyTorch</span><span class="chip">Statistical inference</span>
+            <span class="chip">A/B-style comparisons</span><span class="chip">Generative AI / RAG</span>
+          </div>
+        </div>
+        <div class="skill-card reveal">
+          <h3><span class="dot"></span>BI &amp; Visualisation</h3>
+          <div class="chips">
+            <span class="chip">Power BI</span><span class="chip">Tableau</span><span class="chip">Plotly</span>
+            <span class="chip">Excel</span><span class="chip">Streamlit</span><span class="chip">Dashboard design</span>
+          </div>
+        </div>
+        <div class="skill-card reveal">
+          <h3><span class="dot"></span>Databases, Cloud &amp; Tools</h3>
+          <div class="chips">
+            <span class="chip">MySQL</span><span class="chip">SQLite</span><span class="chip">MongoDB</span>
+            <span class="chip">Azure</span><span class="chip">Databricks</span><span class="chip">Git &amp; GitHub</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PROJECTS ================= -->
+  <section id="projects" style="padding-top:20px">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="kicker">Projects</div>
+        <h2>Work you can click on</h2>
+        <p>Every project below is public on GitHub. The flagship is a live, working app — not screenshots.</p>
+      </div>
+
+      <div class="featured reveal">
+        <span class="tag">★ Featured — Live demo</span>
+        <h3>AI Auto-Analyst — E-commerce &amp; Marketing Analytics</h3>
+        <p>
+          A Streamlit app that profiles an e-commerce business end-to-end: channel economics
+          (paid ROAS, CAC, LTV:CAC), RFM segmentation, cohort retention — and a Statistical Lab
+          that reports effect sizes, 95% confidence intervals and Benjamini-Hochberg q-values,
+          including claims it honestly marks "not supported". Demo data is clearly labelled
+          synthetic; the methods are real.
+        </p>
+        <div class="kpi-strip">
+          <div class="kpi"><b>1.91×</b><span>Paid ROAS computed live</span></div>
+          <div class="kpi"><b>33,690</b><span>Orders analysed</span></div>
+          <div class="kpi"><b>RFM + Cohorts</b><span>Customer analytics built in</span></div>
+          <div class="kpi"><b>q-values</b><span>BH-corrected inference</span></div>
+        </div>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://01a23cbf-fd2d-6c93-0e3c-1f20eacd1394.share.connect.posit.cloud" target="_blank" rel="noopener">Open the live app</a>
+          <a class="btn btn-ghost" href="https://github.com/porcupine1829/ai-auto-analyst" target="_blank" rel="noopener">View the code</a>
+        </div>
+      </div>
+
+      <div style="height:22px"></div>
+
+      <div class="proj-grid">
+        <article class="proj reveal">
+          <div class="icon">📮</div>
+          <h3>India Post Routing — Tree vs Graph Research</h3>
+          <p>
+            A simulation study of Speed Post routing on the real network of 258 national/international
+            sorting centres. A hybrid tree+graph design cut modelled delivery time for close,
+            cross-boundary parcels from 44.5h to 7.0h, with paired statistics, bootstrap confidence
+            intervals and a cost model — schedules and speeds are stated assumptions, not official data.
+          </p>
+          <div class="tags"><span>Python</span><span>Network analysis</span><span>Statistics</span><span>Leaflet</span></div>
+          <div class="links"><span class="nolink">Research project — write-up available on request</span></div>
+        </article>
+
+        <article class="proj reveal">
+          <div class="icon">🏅</div>
+          <h3>Nobel Prize Dashboard</h3>
+          <p>
+            An interactive Power BI dashboard exploring Nobel laureates by demographics, award
+            category and time — age-group breakdowns, year-over-year trends, category × gender
+            views and a country map, with slicers for gender, prize share and country.
+          </p>
+          <div class="tags"><span>Power BI</span><span>DAX-ready model</span><span>Data storytelling</span></div>
+          <div class="links"><a href="https://github.com/porcupine1829/nobel-prize-pbi" target="_blank" rel="noopener">GitHub →</a></div>
+        </article>
+
+        <article class="proj reveal">
+          <div class="icon">🛒</div>
+          <h3>E-commerce Orders — SQL Analysis</h3>
+          <p>
+            Order-level analysis in SQLite: monthly revenue and order volume, top revenue months
+            and the patterns underneath them — the bread-and-butter queries a data analyst runs
+            every week, written cleanly and reproducibly.
+          </p>
+          <div class="tags"><span>SQL</span><span>SQLite</span><span>Business analysis</span></div>
+          <div class="links"><a href="https://github.com/porcupine1829/online_orders_sqlite3" target="_blank" rel="noopener">GitHub →</a></div>
+        </article>
+
+        <article class="proj reveal">
+          <div class="icon">🚨</div>
+          <h3>Transaction Anomaly Detection</h3>
+          <p>
+            Machine-learning detection of anomalous transactions — feature exploration, model
+            comparison and evaluation focused on catching the rare events that matter in
+            financial data.
+          </p>
+          <div class="tags"><span>Python</span><span>scikit-learn</span><span>ML</span></div>
+          <div class="links"><a href="https://github.com/porcupine1829/Transaction-anomaly-detection" target="_blank" rel="noopener">GitHub →</a></div>
+        </article>
+
+        <article class="proj reveal">
+          <div class="icon">🛣️</div>
+          <h3>Road Damage Detection</h3>
+          <p>
+            Computer-vision work on detecting road damage from images — data preparation,
+            model training and result analysis for an infrastructure-monitoring use case.
+          </p>
+          <div class="tags"><span>Python</span><span>PyTorch</span><span>Computer vision</span></div>
+          <div class="links"><a href="https://github.com/porcupine1829/road-damage-detection" target="_blank" rel="noopener">GitHub →</a></div>
+        </article>
+
+        <article class="proj reveal">
+          <div class="icon">💬</div>
+          <h3>Sentiment Analysis with BERT</h3>
+          <p>
+            Transformer-based sentiment classification using BERT — tokenisation, fine-tuning
+            and evaluation, applying modern NLP to a classic business problem: what are
+            people actually saying?
+          </p>
+          <div class="tags"><span>NLP</span><span>BERT</span><span>Transformers</span></div>
+          <div class="links"><a href="https://github.com/porcupine1829/sent-bert" target="_blank" rel="noopener">GitHub →</a></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= JOURNEY ================= -->
+  <section id="journey" style="padding-top:20px">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="kicker">Journey</div>
+        <h2>Experience &amp; education</h2>
+      </div>
+      <div class="timeline">
+        <div class="t-item reveal">
+          <div class="when">Jul 2026 — Dec 2026</div>
+          <h3>Data Management Intern</h3>
+          <div class="org">CXO Junction (CyberFrat) · Mumbai</div>
+          <p>
+            Worked with operations and sales data and the databases behind it — cleaning,
+            organising and querying real business data, and supporting the team's reporting needs.
+          </p>
+        </div>
+        <div class="t-item reveal">
+          <div class="when">2022 — 2025</div>
+          <h3>B.Sc. in Data Science</h3>
+          <div class="org">University of Mumbai · CGPA 8.85</div>
+          <p>
+            Statistics, machine learning, databases and programming — the foundation behind
+            the projects above, most of which were built alongside and after the degree.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CERTIFICATIONS ================= -->
+  <section id="certifications" style="padding-top:20px">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="kicker">Certifications</div>
+        <h2>Verified learning</h2>
+      </div>
+      <div class="cert-grid">
+        <div class="cert reveal">
+          <div class="icon">☁️</div>
+          <h3>Microsoft PL-900</h3>
+          <p>Azure Data Fundamentals — Microsoft's data-concepts and Azure data services certification.</p>
+        </div>
+        <div class="cert reveal">
+          <div class="icon">⚙️</div>
+          <h3>IBM DevOps Fundamentals</h3>
+          <p>DevOps principles and practices — version control, CI/CD thinking and modern delivery workflows.</p>
+        </div>
+        <div class="cert reveal">
+          <div class="icon">📊</div>
+          <h3>Power BI — Udemy</h3>
+          <p>Applied Power BI training behind the dashboard work in this portfolio.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CONTACT ================= -->
+  <section id="contact" style="padding-top:20px">
+    <div class="wrap">
+      <div class="contact-box reveal">
+        <h2>Let's talk about your data team</h2>
+        <p>
+          I'm available immediately and actively applying for Data Analyst and Data Science
+          roles in Mumbai and across India. The fastest way to judge my work is to open the
+          live project — the second fastest is to email me.
+        </p>
+        <div class="cta-row" style="justify-content:center">
+          <a class="btn btn-primary" href="mailto:jinitpatel@zohomail.in">jinitpatel@zohomail.in</a>
+          <a class="btn btn-ghost" href="https://github.com/porcupine1829" target="_blank" rel="noopener">GitHub</a>
+          <a class="btn btn-ghost" href="https://01a23cbf-fd2d-6c93-0e3c-1f20eacd1394.share.connect.posit.cloud" target="_blank" rel="noopener">Live project</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span>© <span id="yr"></span> Jinit Patel · Mumbai, India</span>
+    <span>Built with HTML/CSS/JS · Hosted on GitHub Pages</span>
+  </div>
+</footer>
+
+<script>
+  // Rotating role keywords
+  const words = ["Python", "SQL", "Power BI", "Machine Learning", "Generative AI", "Tableau"];
+  const el = document.getElementById("typed");
+  let wi = 0, ci = 0, deleting = false;
+  function tick(){
+    const word = words[wi];
+    el.textContent = word.slice(0, ci);
+    if(!deleting){
+      if(ci < word.length){ ci++; setTimeout(tick, 75); }
+      else { deleting = true; setTimeout(tick, 1500); }
+    } else {
+      if(ci > 0){ ci--; setTimeout(tick, 38); }
+      else { deleting = false; wi = (wi + 1) % words.length; setTimeout(tick, 250); }
+    }
+  }
+  tick();
+
+  // Scroll reveal
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } });
+  }, {threshold: .12});
+  document.querySelectorAll(".reveal").forEach(n=>io.observe(n));
+
+  document.getElementById("yr").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
